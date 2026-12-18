@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>천국 제사장 고시 퀴즈 (2028)</title>
+
+  <!-- 카톡/텔레그램 공유 미리보기 (Vercel 배포 후 새 주소로 변경하세요) -->
+  <meta property="og:title" content="천국 제사장 고시 퀴즈 (신 45년)" />
+  <meta property="og:description" content="인 맞은 자 완성 프로젝트! 계시록 전장 제목, 전개도, 핵심 성구, 괄호 넣기 랜덤 퀴즈" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://새이름.vercel.app/" />
+  <meta property="og:image" content="https://새이름.vercel.app/og-thumb.png?v=1" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* 4단 메뉴 그리드 */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .menu-btn {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .menu-btn:hover, .menu-btn:active {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      transform: translateY(-2px);
+    }
+    .menu-btn .icon { font-size: 26px; margin-bottom: 6px; display: block; }
+    .menu-btn .title { font-size: 14px; font-weight: 700; color: #0f172a; display: block; }
+    .menu-btn .sub { font-size: 11px; color: #64748b; margin-top: 3px; display: block; }
+
+    /* 퀴즈 화면 */
+    .hidden { display: none !important; }
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .q-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .q-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .q-text {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #0f172a;
+      word-break: keep-all;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: 0.15s;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #6366f1; background: #f5f3ff; }
+    .opt-btn.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .opt-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .opt-btn:disabled { cursor: default; }
+
+    .explain-box {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #713f12;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .secondary-btn {
+      width: 100%;
+      padding: 12px;
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .result-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .score {
+      font-size: 42px;
+      font-weight: 800;
+      color: #4f46e5;
+      margin: 10px 0;
+    }
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4f46e5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <span class="badge">2028 천국 제사장 고시 대비</span>
+      <h1>인 맞은 자 완성 퀴즈</h1>
+      <p>계시록 전장 제목 · 전개도 · 핵심 성구 · 괄호 넣기</p>
+    </div>
+
+    <!-- 메인 메뉴 -->
+    <div id="menu-screen">
+      <div class="mode-switch">
+        <button class="chip active" id="mode-5" onclick="setQuestionCount(5)">랜덤 5문제</button>
+        <button class="chip" id="mode-10" onclick="setQuestionCount(10)">랜덤 10문제</button>
+        <button class="chip" id="mode-all" onclick="setQuestionCount(0)">전체 풀기</button>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-btn" onclick="startQuiz('titles')">
+          <span class="icon">📖</span>
+          <span class="title">1. 전장 제목 암기</span>
+          <span class="sub">계 1~22장 (23문항)</span>
+        </button>
+        <button class="menu-btn" onclick="startQuiz('titles_rev')">
+          <span class="icon">🔁</span>
+          <span class="title">2. 제목→장 찾기</span>
+          <span class="sub">역방향 집중 훈련</span>
+        </button>
+        <button class="menu-btn" onclick="startQuiz('core')">
+          <span class="icon">⭐</span>
+          <span class="title">3. 핵심 성구 (1단계)</span>
+          <span class="sub">추가 예정</span>
+        </button>
+        <button class="menu-btn" onclick="startQuiz('blank')">
+          <span class="icon">✍️</span>
+          <span class="title">4. 괄호 넣기 (2단계)</span>
+          <span class="sub">추가 예정</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 퀴즈 진행 화면 -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-bar">
+        <span id="cat-label">전장 제목 암기</span>
+        <span id="q-progress">1 / 5</span>
+      </div>
+      <div class="q-card">
+        <span class="q-tag" id="q-tag">계시록 전장 제목</span>
+        <div class="q-text" id="q-text">문제 내용</div>
+      </div>
+      <div class="options" id="options-box"></div>
+      <div class="explain-box hidden" id="explain-box"></div>
+      <button class="primary-btn hidden" id="next-btn" onclick="nextQuestion()">다음 문제 →</button>
+      <button class="secondary-btn" onclick="goHome()">← 메뉴로 돌아가기</button>
+    </div>
+
+    <!-- 결과 화면 -->
+    <div id="result-screen" class="hidden">
+      <div class="result-box">
+        <p style="font-size:15px; font-weight:700; color:#334155;">수고하셨습니다! 오늘의 점수</p>
+        <div class="score" id="final-score">100점</div>
+        <p id="result-msg" style="font-size:14px; color:#64748b; margin-bottom:20px;"></p>
+        <button class="primary-btn" onclick="retryQuiz()">같은 유형 다시 풀기</button>
+        <button class="secondary-btn" onclick="goHome()">처음 메뉴로</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 계시록 전장 제목 원본 데이터 (총 23개)
+    const revTitles = [
+      { ch: "계 1:1~8", title: "계시록 전장의 요약과 결론" },
+      { ch: "계 1:9~20", title: "계시록 사건의 시작과 일곱 별과 일곱 금 촛대의 비밀" },
+      { ch: "계 2장", title: "일곱 교회 사자에게 보낸 편지" },
+      { ch: "계 3장", title: "일곱 교회 사자에게 보낸 편지" },
+      { ch: "계 4장", title: "영계 하나님의 보좌와 계열" },
+      { ch: "계 5장", title: "일곱 인으로 봉한 책" },
+      { ch: "계 6장", title: "배도한 선천 해·달·별에 대한 심판" },
+      { ch: "계 7장", title: "새 창조된 영적 새 이스라엘 열두 지파" },
+      { ch: "계 8장", title: "마지막 인과 일곱 나팔" },
+      { ch: "계 9장", title: "무저갱의 황충과 범죄한 천사" },
+      { ch: "계 10장", title: "하늘에서 온 계시 책과 약속의 목자" },
+      { ch: "계 11장", title: "두 증인과 일곱째 나팔" },
+      { ch: "계 12장", title: "용과 하나님과의 전쟁" },
+      { ch: "계 13장", title: "짐승에게 표 받고 배도한 선민" },
+      { ch: "계 14장", title: "처음 익은 열매 시온산 십사만 사천" },
+      { ch: "계 15장", title: "만국이 와서 경배할 증거장막 성전" },
+      { ch: "계 16장", title: "진노의 일곱 대접" },
+      { ch: "계 17장", title: "마귀의 양식 음행의 포도주" },
+      { ch: "계 18장", title: "만국을 무너뜨린 사단과의 결혼" },
+      { ch: "계 19장", title: "영육 어린양의 혼인 잔치" },
+      { ch: "계 20장", title: "순교의 영과 산 자의 첫째 부활" },
+      { ch: "계 21장", title: "약속한 새 하늘 새 땅 신천지" },
+      { ch: "계 22장", title: "생명나무가 있는 거룩한 성" }
+    ];
+
+    // 추후 추가할 핵심 성구 / 괄호 넣기 예시 데이터
+    const coreQuestions = [
+      {
+        tag: "핵심 성구 (샘플)",
+        q: "다음 중 새 하늘 새 땅에 대한 내용이 담긴 장은?",
+        options: ["계 19장", "계 20장", "계 21장", "계 22장"],
+        answer: 2,
+        explain: "계 21장 제목은 '약속한 새 하늘 새 땅 신천지'입니다. (실제 핵심 성구를 주시면 바로 교체해 드립니다!)"
+      }
+    ];
+    const blankQuestions = [
+      {
+        tag: "괄호 넣기 (샘플)",
+        q: "계 10장: 하늘에서 온 (        )과 약속의 목자",
+        options: ["계시 책", "일곱 대접", "생명나무", "두 증인"],
+        answer: 0,
+        explain: "계 10장: 하늘에서 온 계시 책과 약속의 목자 (전장 괄호 넣기 내용을 주시면 바로 추가해 드립니다!)"
+      }
+    ];
+
+    let questionCount = 5;
+    let currentCategory = "titles";
+    let quizList = [];
+    let currentIndex = 0;
+    let score = 0;
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function setQuestionCount(num) {
+      questionCount = num;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (num === 5) document.getElementById("mode-5").classList.add("active");
+      else if (num === 10) document.getElementById("mode-10").classList.add("active");
+      else document.getElementById("mode-all").classList.add("active");
+    }
+
+    function buildTitleQuestions(reverse = false) {
+      const uniqueTitles = [...new Set(revTitles.map(item => item.title))];
+      return revTitles.map(item => {
+        if (!reverse) {
+          // 장 -> 제목 맞히기
+          const distractors = shuffle(uniqueTitles.filter(t => t !== item.title)).slice(0, 3);
+          const options = shuffle([item.title, ...distractors]);
+          return {
+            tag: "장 → 전장 제목",
+            q: `「${item.ch}」의 제목은?`,
+            options,
+            answer: options.indexOf(item.title),
+            explain: `정답: ${item.ch} — ${item.title}`
+          };
+        } else {
+          // 제목 -> 장 맞히기
+          const distractors = shuffle(revTitles.filter(x => x.title !== item.title).map(x => x.ch)).slice(0, 3);
+          const options = shuffle([item.ch, ...distractors]);
+          return {
+            tag: "전장 제목 → 장 찾기",
+            q: `“${item.title}”\n(이 제목에 해당하는 장은?)`,
+            options,
+            answer: options.indexOf(item.ch),
+            explain: `정답: ${item.ch} — ${item.title}${item.ch === "계 2장" || item.ch === "계 3장" ? " (계 2~3장 공통 제목)" : ""}`
+          };
+        }
+      });
+    }
+
+    function startQuiz(cat) {
+      currentCategory = cat;
+      let pool = [];
+      let label = "";
+
+      if (cat === "titles") {
+        pool = buildTitleQuestions(false);
+        label = "1. 전장 제목 암기";
+      } else if (cat === "titles_rev") {
+        pool = buildTitleQuestions(true);
+        label = "2. 제목→장 찾기";
+      } else if (cat === "core") {
+        pool = coreQuestions;
+        label = "3. 핵심 성구 (1단계)";
+      } else {
+        pool = blankQuestions;
+        label = "4. 괄호 넣기 (2단계)";
+      }
+
+      pool = shuffle(pool);
+      quizList = questionCount > 0 ? pool.slice(0, questionCount) : pool;
+      currentIndex = 0;
+      score = 0;
+
+      document.getElementById("cat-label").textContent = label;
+      document.getElementById("menu-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = quizList[currentIndex];
+      document.getElementById("q-progress").textContent = `${currentIndex + 1} / ${quizList.length}`;
+      document.getElementById("q-tag").textContent = q.tag;
+      document.getElementById("q-text").textContent = q.q;
+      document.getElementById("explain-box").classList.add("hidden");
+      document.getElementById("next-btn").classList.add("hidden");
+
+      const box = document.getElementById("options-box");
+      box.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(idx, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(idx, btn) {
+      const q = quizList[currentIndex];
+      const buttons = document.querySelectorAll(".opt-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      if (idx === q.answer) {
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+        buttons[q.answer].classList.add("correct");
+      }
+
+      const exp = document.getElementById("explain-box");
+      exp.textContent = q.explain;
+      exp.classList.remove("hidden");
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent = currentIndex + 1 < quizList.length ? "다음 문제 →" : "결과 보기 →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < quizList.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      const pct = Math.round((score / quizList.length) * 100);
+      document.getElementById("final-score").textContent = `${pct}점`;
+      let msg = `${quizList.length}문제 중 ${score}문제 맞히셨습니다!`;
+      if (pct === 100) msg += " 완벽합니다! 🔥";
+      else if (pct >= 80) msg += " 훌륭해요! 조금만 더 반복하면 마스터!";
+      else msg += " 꾸준히 한 번 더 도전해 보세요! 💪";
+      document.getElementById("result-msg").textContent = msg;
+    }
+
+    function retryQuiz() {
+      startQuiz(currentCategory);
+    }
+
+    function goHome() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("menu-screen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
