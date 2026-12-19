@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>천국 제사장 고시 퀴즈 (2028)</title>
 
-  <!-- 카톡/텔레그램 공유 미리보기 (Vercel 배포 후 새 주소로 변경하세요) -->
+  <!-- 카톡/텔레그램 공유 미리보기 -->
   <meta property="og:title" content="천국 제사장 고시 퀴즈 (신 45년)" />
-  <meta property="og:description" content="인 맞은 자 완성 프로젝트! 계시록 전장 제목, 전개도, 핵심 성구, 괄호 넣기 랜덤 퀴즈" />
+  <meta property="og:description" content="인 맞은 자 완성 프로젝트! 계시록 전장 제목, 보고 설명하기 카드, 핵심 성구, 괄호 넣기" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://새이름.vercel.app/" />
-  <meta property="og:image" content="https://새이름.vercel.app/og-thumb.png?v=1" />
+  <meta property="og:url" content="https://heaven-exam.vercel.app/" />
+  <meta property="og:image" content="https://heaven-exam.vercel.app/og-thumb.png?v=1" />
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -85,7 +85,7 @@
     .menu-btn .title { font-size: 14px; font-weight: 700; color: #0f172a; display: block; }
     .menu-btn .sub { font-size: 11px; color: #64748b; margin-top: 3px; display: block; }
 
-    /* 퀴즈 화면 */
+    /* 공통 화면 제어 */
     .hidden { display: none !important; }
     .progress-bar {
       display: flex;
@@ -112,12 +112,15 @@
       display: block;
     }
     .q-text {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.6;
       color: #0f172a;
       word-break: keep-all;
+      white-space: pre-line;
     }
+
+    /* 객관식 옵션 */
     .options {
       display: flex;
       flex-direction: column;
@@ -155,6 +158,50 @@
       margin-bottom: 14px;
       word-break: keep-all;
     }
+
+    /* 보고 설명하기 (플립 카드) 전용 스타일 */
+    .study-section-label {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .study-back {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: left;
+      line-height: 1.6;
+      font-size: 14px;
+      color: #14532d;
+      word-break: keep-all;
+    }
+    .study-row {
+      margin-bottom: 10px;
+    }
+    .study-row:last-child { margin-bottom: 0; }
+    .study-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #166534;
+      margin-bottom: 2px;
+      letter-spacing: 0.2px;
+    }
+    .nav-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* 버튼 */
     .primary-btn {
       width: 100%;
       padding: 14px;
@@ -166,6 +213,18 @@
       font-weight: 700;
       cursor: pointer;
       margin-bottom: 8px;
+    }
+    .toggle-btn {
+      width: 100%;
+      padding: 14px;
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
     }
     .secondary-btn {
       width: 100%;
@@ -216,7 +275,7 @@
     <div class="header">
       <span class="badge">2028 천국 제사장 고시 대비</span>
       <h1>인 맞은 자 완성 퀴즈</h1>
-      <p>계시록 전장 제목 · 전개도 · 핵심 성구 · 괄호 넣기</p>
+      <p>계시록 전장 제목 · 보고 설명하기 · 괄호 넣기</p>
     </div>
 
     <!-- 메인 메뉴 -->
@@ -237,10 +296,10 @@
           <span class="title">2. 제목→장 찾기</span>
           <span class="sub">역방향 집중 훈련</span>
         </button>
-        <button class="menu-btn" onclick="startQuiz('core')">
-          <span class="icon">⭐</span>
-          <span class="title">3. 핵심 성구 (1단계)</span>
-          <span class="sub">추가 예정</span>
+        <button class="menu-btn" onclick="startStudyMode()">
+          <span class="icon">🗣️</span>
+          <span class="title">3. 보고 설명하기</span>
+          <span class="sub">계 1장 (1~20절 카드)</span>
         </button>
         <button class="menu-btn" onclick="startQuiz('blank')">
           <span class="icon">✍️</span>
@@ -250,7 +309,43 @@
       </div>
     </div>
 
-    <!-- 퀴즈 진행 화면 -->
+    <!-- 3번 메뉴: 보고 설명하기 (앞면/뒷면 카드) -->
+    <div id="study-screen" class="hidden">
+      <div class="progress-bar">
+        <span id="study-label">계 1장 보고 설명하기</span>
+        <span id="study-progress">1 / 20</span>
+      </div>
+      <div class="q-card" style="text-align: left;">
+        <span class="study-section-label" id="study-section">계 1:1~8 계시록 전장의 요약과 결론</span>
+        <span class="q-tag" id="study-ref">계 1:1</span>
+        <div class="q-text" id="study-front" style="font-size: 16px; font-weight: 600;">성구 본문</div>
+      </div>
+
+      <button class="toggle-btn" id="toggle-back-btn" onclick="toggleStudyBack()">설명·키워드·실체 보기</button>
+
+      <div class="study-back hidden" id="study-back">
+        <div class="study-row">
+          <span class="study-label">핵심 키워드</span>
+          <div id="study-keywords"></div>
+        </div>
+        <div class="study-row">
+          <span class="study-label">비유 풀이 · 한 줄 설명</span>
+          <div id="study-desc"></div>
+        </div>
+        <div class="study-row">
+          <span class="study-label">실체(증거) 메모</span>
+          <div id="study-reality"></div>
+        </div>
+      </div>
+
+      <div class="nav-pair">
+        <button class="secondary-btn" onclick="moveStudy(-1)">← 이전 절</button>
+        <button class="primary-btn" style="margin-bottom:0;" onclick="moveStudy(1)">다음 절 →</button>
+      </div>
+      <button class="secondary-btn" onclick="goHome()">← 메뉴로 돌아가기</button>
+    </div>
+
+    <!-- 객관식 퀴즈 화면 -->
     <div id="quiz-screen" class="hidden">
       <div class="progress-bar">
         <span id="cat-label">전장 제목 암기</span>
@@ -306,16 +401,170 @@
       { ch: "계 22장", title: "생명나무가 있는 거룩한 성" }
     ];
 
-    // 추후 추가할 핵심 성구 / 괄호 넣기 예시 데이터
-    const coreQuestions = [
+    // 3. 계시록 1장 (개역한글) 보고 설명하기 카드 데이터
+    const rev1Study = [
       {
-        tag: "핵심 성구 (샘플)",
-        q: "다음 중 새 하늘 새 땅에 대한 내용이 담긴 장은?",
-        options: ["계 19장", "계 20장", "계 21장", "계 22장"],
-        answer: 2,
-        explain: "계 21장 제목은 '약속한 새 하늘 새 땅 신천지'입니다. (실제 핵심 성구를 주시면 바로 교체해 드립니다!)"
+        section: "계 1:1~8 계시록 전장의 요약과 결론",
+        ref: "계 1:1",
+        text: "예수 그리스도의 계시라 이는 하나님이 그에게 주사 반드시 속히 될 일을 그 종들에게 보이시려고 그 천사를 그 종 요한에게 보내어 지시하신 것이라",
+        keywords: "계시 전달 순서 (하나님 → 예수님 → 천사 → 요한 → 종들)",
+        desc: "요한계시록은 하나님이 예수님께 주시고, 예수님이 천사를 통해 요한에게 지시하여 종들에게 보이신 예언과 성취의 계시 말씀입니다.",
+        reality: "이루어질 때 전달받는 약속의 목자(요한 격)를 통해 오늘날 종들에게 증거되는 흐름으로 설명하세요."
+      },
+      {
+        section: "계 1:1~8 계시록 전장의 요약과 결론",
+        ref: "계 1:2",
+        text: "요한은 하나님의 말씀과 예수 그리스도의 증거 곧 자기의 본 것을 다 증거하였느니라",
+        keywords: "하나님의 말씀, 예수 그리스도의 증거, 자기의 본 것",
+        desc: "요한은 들은 것과 환상뿐 아니라 실제로 자기 눈으로 보고 들은 계시 사건 전부를 빠짐없이 증거했습니다.",
+        reality: "계시록이 성취될 때 실제로 보고 들은 증인이 나타나 실상을 증거합니다."
+      },
+      {
+        section: "계 1:1~8 계시록 전장의 요약과 결론",
+        ref: "계 1:3",
+        text: "이 예언의 말씀을 읽는 자와 듣는 자들과 그 가운데 기록한 것을 지키는 자들이 복이 있나니 때가 가까움이라",
+        keywords: "읽는 자, 듣는 자, 지키는 자, 복, 때가 가까움",
+        desc: "예언이 이루어질 때에는 기록된 말씀을 읽고 듣고 그대로 지키는 자들이 참된 복을 받습니다.",
+        reality: "재림 때 성취된 계시 말씀을 깨닫고 지키는 성도들이 받는 복을 연결해 설명하세요."
+      },
+      {
+        section: "계 1:1~8 계시록 전장의 요약과 결론",
+        ref: "계 1:4",
+        text: "요한은 아시아에 있는 일곱 교회에 편지하노니 이제도 계시고 전에도 계시고 장차 오실 이와 그 보좌 앞에 일곱 영과",
+        keywords: "아시아 일곱 교회, 영원하신 하나님, 보좌 앞 일곱 영",
+        desc: "편지를 받는 대상은 아시아의 일곱 교회이며, 보낸 분은 전에도 계시고 이제도 계시고 장차 오실 하나님과 보좌 앞의 일곱 영입니다.",
+        reality: "구약의 일곱 교회·일곱 영의 비유를 따라 재림 때 나타난 일곱 금 촛대 교회(장막)를 언급해 설명하세요."
+      },
+      {
+        section: "계 1:1~8 계시록 전장의 요약과 결론",
+        ref: "계 1:5",
+        text: "또 충성된 증인으로 죽은 자들 가운데서 먼저 나시고 땅의 임금들의 머리가 되신 예수 그리스도로 말미암아 은혜와 평강이 너희에게 있기를 원하노라 우리를 사랑하사 그의 피로 우리 죄에서 우리를 해방하시고",
+        keywords: "충성된 증인, 먼저 나신 분, 피로 죄에서 해방",
+        desc: "예수님은 죽은 자 가운데서 먼저 부활하시고 만왕의 왕이 되셨으며, 그 보혈로 우리 죄를 해방해 주셨습니다.",
+        reality: "예수님의 희생과 피의 언약이 오늘날 죄 사함과 구원의 근본임을 분명히 말하세요."
+      },
+      {
+        section: "계 1:1~8 계시록 전장의 요약과 결론",
+        ref: "계 1:6",
+        text: "그 아버지 하나님을 위하여 우리를 나라와 제사장으로 삼으신 그에게 영광과 능력이 세세토록 있기를 원하노라 아멘",
+        keywords: "나라와 제사장, 영광과 능력, 아멘",
+        desc: "피로 죄에서 해방하신 목적은 우리를 하나님의 나라와 제사장으로 삼으시기 위함입니다.",
+        reality: "계시록이 완성될 때 세워지는 하나님의 새 나라와 제사장(인 맞은 자)을 연결해 설명하세요."
+      },
+      {
+        section: "계 1:1~8 계시록 전장의 요약과 결론",
+        ref: "계 1:7",
+        text: "볼찌어다 구름을 타고 오시리라 각인의 눈이 그를 보겠고 그를 찌른 자들도 볼터이요 땅에 있는 모든 족속이 그를 인하여 애곡하리니 그러하리라 아멘",
+        keywords: "구름을 타고 오심, 각인의 눈, 찌른 자들, 애곡",
+        desc: "예수님이 영계로 임하시는 모습을 비유로 '구름을 타고 오신다'고 표현하며, 결국 모든 사람이 알게 되고 깨닫지 못한 자들이 애곡합니다.",
+        reality: "육적 구름이 아닌 영적 구름(영체·천사)으로 오시는 재림의 의미와 사건을 설명하세요."
+      },
+      {
+        section: "계 1:1~8 계시록 전장의 요약과 결론",
+        ref: "계 1:8",
+        text: "주 하나님이 가라사대 나는 알파와 오메가라 이제도 있고 전에도 있었고 장차 올 자요 전능한 자라 하시더라",
+        keywords: "알파와 오메가, 시작과 끝, 전능한 하나님",
+        desc: "하나님은 처음(알파)과 끝(오메가)이 되시며, 말씀하신 예언을 반드시 이루시는 전능한 분이십니다.",
+        reality: "계 1:1~8 결론: 하나님께서 약속하신 것을 반드시 완성하신다는 확신을 강조하세요."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:9",
+        text: "나 요한은 너희 형제요 예수의 환난과 나라와 참음에 동참하는 자라 하나님의 말씀과 예수의 증거를 인하여 밧모라 하는 섬에 있었더니",
+        keywords: "나 요한, 환난·나라·참음, 밧모 섬",
+        desc: "요한은 말씀과 증거 때문에 밧모 섬에서 환난을 겪으며 계시를 받기 시작했습니다.",
+        reality: "오늘날 사도 요한의 입장에서 계시를 받아 증거하는 사건의 출발점을 연결해 보세요."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:10",
+        text: "주의 날에 내가 성령에 감동하여 내 뒤에서 나는 나팔 소리 같은 큰 음성을 들으니",
+        keywords: "주의 날, 성령 감동, 나팔 소리 같은 큰 음성",
+        desc: "주의 날에 성령에 감동된 요한이 뒤에서 들리는 나팔 소리 같은 큰 음성을 들었습니다.",
+        reality: "나팔 소리는 크고 분명한 알림의 음성으로, 사건의 시작을 알리는 장면입니다."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:11",
+        text: "가로되 너 보는 것을 책에 써서 에베소, 서머나, 버가모, 두아디라, 사데, 빌라델비아, 라오디게아 일곱 교회에 보내라 하시기로",
+        keywords: "책에 써서 보내라, 일곱 교회 이름 암기",
+        desc: "에·서·버·두·사·빌·라 일곱 교회에 본 것을 책(편지)에 기록해 보내라는 명령입니다.",
+        reality: "일곱 교회 이름을 순서대로 막힘없이 말하고, 2~3장 편지의 수신처임을 짚어주세요."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:12",
+        text: "몸을 돌이켜 나더러 말한 음성을 알아 보려고 하여 돌이킬 때에 일곱 금 촛대를 보았는데",
+        keywords: "몸을 돌이킴, 일곱 금 촛대",
+        desc: "음성을 알아보려 돌아보았을 때 요한이 가장 먼저 본 것은 일곱 금 촛대였습니다.",
+        reality: "20절에서 직접 풀이하듯 일곱 금 촛대는 곧 '일곱 교회'입니다."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:13",
+        text: "촛대 사이에 인자 같은 이가 발에 끌리는 옷을 입고 가슴에 금띠를 띠고",
+        keywords: "촛대 사이, 인자 같은 이, 발에 끌리는 옷, 금띠",
+        desc: "일곱 교회(촛대) 가운데 서 계신 분은 제사장·왕의 복장을 하신 인자 같은 예수님입니다.",
+        reality: "그 교회의 주인이 예수님이며 친히 다스리시고 살피신다는 뜻입니다."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:14",
+        text: "그 머리와 털의 희기가 흰 양털 같고 눈 같으며 그의 눈은 불꽃 같고",
+        keywords: "흰 머리·털(순결·영원·지혜), 불꽃 같은 눈(감찰·심판)",
+        desc: "흰 양털과 눈 같은 머리는 거룩함과 영원한 지혜를, 불꽃 같은 눈은 모든 것을 꿰뚫어 보시고 감찰하시는 권능을 뜻합니다.",
+        reality: "감춰진 것까지 다 보시는 주님의 눈을 생각하며 설명하세요."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:15",
+        text: "그의 발은 풀무에 단련한 빛난 주석 같고 그의 음성은 많은 물 소리와 같으며",
+        keywords: "빛난 주석 같은 발, 많은 물 소리 같은 음성",
+        desc: "빛난 주석 같은 발은 흔들림 없는 심판과 단련을, 많은 물 소리 같은 음성은 온 세상에 울려 퍼지는 위엄 있는 말씀을 뜻합니다.",
+        reality: "약속하신 말씀이 맑고 크게 전파되는 권세를 연결해 보세요."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:16",
+        text: "그 오른손에 일곱 별이 있고 그 입에서 좌우에 날선 검이 나오고 그 얼굴은 해가 힘있게 비취는것 같더라",
+        keywords: "오른손 일곱 별, 좌우에 날선 검, 해 같은 얼굴",
+        desc: "오른손의 일곱 별은 주님의 권세 아래 있는 사자들, 입의 날선 검은 심판과 진리의 말씀, 해 같은 얼굴은 영광의 빛을 의미합니다.",
+        reality: "검=말씀(히 4:12), 해=빛/영광의 비유를 떠올리며 매끄럽게 풀어보세요."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:17",
+        text: "내가 볼때에 그 발앞에 엎드러져 죽은 자 같이 되매 그가 오른손을 내게 얹고 가라사대 두려워 말라 나는 처음이요 나중이니",
+        keywords: "죽은 자 같이 엎드러짐, 오른손 안수, 두려워 말라, 처음이요 나중",
+        desc: "주님의 위엄에 압도되어 엎드린 요한에게 예수님이 오른손을 얹어 위로하시고 사명을 맡기십니다.",
+        reality: "택하신 종에게 힘과 권세를 주어 사명을 감당하게 하시는 장면입니다."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:18",
+        text: "곧 산 자라 내가 전에 죽었었노라 볼찌어다 이제 세세토록 살아 있어 사망과 음부의 열쇠를 가졌노니",
+        keywords: "산 자, 사망과 음부의 열쇠",
+        desc: "십자가에서 죽으셨다가 부활하셔서 세세토록 살아 계시며, 생명과 구원의 결정권(열쇠)을 친히 쥐고 계십니다.",
+        reality: "사망에서 생명으로 옮길 권세가 오직 예수님께 있음을 강조하세요."
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:19",
+        text: "그러므로 네 본 것과 이제 있는 일과 장차 될 일을 기록하라",
+        keywords: "본 것(계 1장), 이제 있는 일(계 2~3장), 장차 될 일(계 4~22장)",
+        desc: "요한계시록 전체 구조의 핵심! 본 것, 이제 있는 일, 장차 될 일의 3단계로 기록하라는 명령입니다.",
+        reality: "계시록 전체 전개도의 큰 뼈대가 바로 이 19절 한 절에 담겨 있다고 설명하세요!"
+      },
+      {
+        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
+        ref: "계 1:20",
+        text: "네 본 것은 내 오른손에 일곱 별의 비밀과 일곱 금 촛대라 일곱 별은 일곱 교회의 사자요 일곱 촛대는 일곱 교회니라",
+        keywords: "일곱 별 = 일곱 교회의 사자, 일곱 금 촛대 = 일곱 교회",
+        desc: "12절과 16절에 나온 비밀을 예수님이 직접 풀어주신 구절입니다. 별은 사자(목자), 금 촛대는 교회(장막)를 뜻합니다.",
+        reality: "앞으로 2~3장(일곱 교회 사자에게 보내는 편지)으로 자연스럽게 이어지는 연결고리입니다."
       }
     ];
+
     const blankQuestions = [
       {
         tag: "괄호 넣기 (샘플)",
@@ -331,6 +580,7 @@
     let quizList = [];
     let currentIndex = 0;
     let score = 0;
+    let studyIndex = 0;
 
     function shuffle(arr) {
       return [...arr].sort(() => Math.random() - 0.5);
@@ -348,7 +598,6 @@
       const uniqueTitles = [...new Set(revTitles.map(item => item.title))];
       return revTitles.map(item => {
         if (!reverse) {
-          // 장 -> 제목 맞히기
           const distractors = shuffle(uniqueTitles.filter(t => t !== item.title)).slice(0, 3);
           const options = shuffle([item.title, ...distractors]);
           return {
@@ -359,7 +608,6 @@
             explain: `정답: ${item.ch} — ${item.title}`
           };
         } else {
-          // 제목 -> 장 맞히기
           const distractors = shuffle(revTitles.filter(x => x.title !== item.title).map(x => x.ch)).slice(0, 3);
           const options = shuffle([item.ch, ...distractors]);
           return {
@@ -373,6 +621,48 @@
       });
     }
 
+    function startStudyMode() {
+      studyIndex = 0;
+      document.getElementById("menu-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("study-screen").classList.remove("hidden");
+      renderStudyCard();
+    }
+
+    function renderStudyCard() {
+      const item = rev1Study[studyIndex];
+      document.getElementById("study-progress").textContent = `${studyIndex + 1} / ${rev1Study.length}`;
+      document.getElementById("study-section").textContent = item.section;
+      document.getElementById("study-ref").textContent = item.ref;
+      document.getElementById("study-front").textContent = item.text;
+      document.getElementById("study-keywords").textContent = item.keywords;
+      document.getElementById("study-desc").textContent = item.desc;
+      document.getElementById("study-reality").textContent = item.reality;
+      document.getElementById("study-back").classList.add("hidden");
+      document.getElementById("toggle-back-btn").textContent = "설명·키워드·실체 보기";
+    }
+
+    function toggleStudyBack() {
+      const back = document.getElementById("study-back");
+      const btn = document.getElementById("toggle-back-btn");
+      if (back.classList.contains("hidden")) {
+        back.classList.remove("hidden");
+        btn.textContent = "설명 숨기기 (안 보고 말해보기)";
+      } else {
+        back.classList.add("hidden");
+        btn.textContent = "설명·키워드·실체 보기";
+      }
+    }
+
+    function moveStudy(step) {
+      const next = studyIndex + step;
+      if (next >= 0 && next < rev1Study.length) {
+        studyIndex = next;
+        renderStudyCard();
+      }
+    }
+
     function startQuiz(cat) {
       currentCategory = cat;
       let pool = [];
@@ -384,9 +674,6 @@
       } else if (cat === "titles_rev") {
         pool = buildTitleQuestions(true);
         label = "2. 제목→장 찾기";
-      } else if (cat === "core") {
-        pool = coreQuestions;
-        label = "3. 핵심 성구 (1단계)";
       } else {
         pool = blankQuestions;
         label = "4. 괄호 넣기 (2단계)";
@@ -399,6 +686,7 @@
 
       document.getElementById("cat-label").textContent = label;
       document.getElementById("menu-screen").classList.add("hidden");
+      document.getElementById("study-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.add("hidden");
       document.getElementById("quiz-screen").classList.remove("hidden");
       renderQuestion();
@@ -458,23 +746,4 @@
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.remove("hidden");
       const pct = Math.round((score / quizList.length) * 100);
-      document.getElementById("final-score").textContent = `${pct}점`;
-      let msg = `${quizList.length}문제 중 ${score}문제 맞히셨습니다!`;
-      if (pct === 100) msg += " 완벽합니다! 🔥";
-      else if (pct >= 80) msg += " 훌륭해요! 조금만 더 반복하면 마스터!";
-      else msg += " 꾸준히 한 번 더 도전해 보세요! 💪";
-      document.getElementById("result-msg").textContent = msg;
-    }
-
-    function retryQuiz() {
-      startQuiz(currentCategory);
-    }
-
-    function goHome() {
-      document.getElementById("quiz-screen").classList.add("hidden");
-      document.getElementById("result-screen").classList.add("hidden");
-      document.getElementById("menu-screen").classList.remove("hidden");
-    }
-  </script>
-</body>
-</html>
+      document.getElementById("final-score").textContent
