@@ -746,4 +746,24 @@
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.remove("hidden");
       const pct = Math.round((score / quizList.length) * 100);
-      document.getElementById("final-score").textContent
+      document.getElementById("final-score").textContent = `${pct}점`;
+      let msg = `${quizList.length}문제 중 ${score}문제 맞히셨습니다!`;
+      if (pct === 100) msg += " 완벽합니다! 🔥";
+      else if (pct >= 80) msg += " 훌륭해요! 조금만 더 반복하면 마스터!";
+      else msg += " 꾸준히 한 번 더 도전해 보세요! 💪";
+      document.getElementById("result-msg").textContent = msg;
+    }
+
+    function retryQuiz() {
+      startQuiz(currentCategory);
+    }
+
+    function goHome() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("study-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("menu-screen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
