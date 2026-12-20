@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>천국 제사장 고시 퀴즈 (2028)</title>
 
-  <!-- 카톡/텔레그램 공유 미리보기 -->
   <meta property="og:title" content="천국 제사장 고시 퀴즈 (신 45년)" />
-  <meta property="og:description" content="인 맞은 자 완성 프로젝트! 계시록 전장 제목, 보고 설명하기, 전장 괄호 넣기" />
+  <meta property="og:description" content="계시록 전장 제목 · 보고 설명하기 · 괄호 넣기 · 타이핑 자동 채점" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heaven-exam.vercel.app/" />
-  <meta property="og:image" content="https://heaven-exam.vercel.app/og-thumb.png?v=1" />
+  <meta property="og:image" content="https://heaven-exam.vercel.app/og-thumb.png?v=2" />
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,10 +33,7 @@
       flex-direction: column;
       height: fit-content;
     }
-    .header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+    .header { text-align: center; margin-bottom: 18px; }
     .badge {
       display: inline-block;
       background: #e0e7ff;
@@ -48,44 +44,26 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.5px;
-    }
-    .header p {
-      font-size: 13px;
-      color: #64748b;
-      margin-top: 4px;
-    }
+    .header h1 { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+    .header p { font-size: 13px; color: #64748b; margin-top: 4px; }
 
-    /* 4단 메뉴 그리드 */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    /* 메뉴 그리드 */
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .menu-btn {
       background: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 16px;
-      padding: 18px 12px;
+      padding: 16px 10px;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .menu-btn:hover, .menu-btn:active {
-      border-color: #4f46e5;
-      background: #eef2ff;
-      transform: translateY(-2px);
-    }
-    .menu-btn .icon { font-size: 26px; margin-bottom: 6px; display: block; }
+    .menu-btn.full { grid-column: 1 / -1; background: #fff7ed; border-color: #fdba74; }
+    .menu-btn:hover, .menu-btn:active { border-color: #4f46e5; background: #eef2ff; transform: translateY(-2px); }
+    .menu-btn .icon { font-size: 24px; margin-bottom: 5px; display: block; }
     .menu-btn .title { font-size: 14px; font-weight: 700; color: #0f172a; display: block; }
-    .menu-btn .sub { font-size: 11px; color: #64748b; margin-top: 3px; display: block; }
+    .menu-btn .sub { font-size: 11px; color: #64748b; margin-top: 2px; display: block; }
 
-    /* 공통 화면 제어 */
     .hidden { display: none !important; }
     .progress-bar {
       display: flex;
@@ -94,166 +72,9 @@
       font-size: 13px;
       font-weight: 600;
       color: #475569;
-      margin-bottom: 12px;
-    }
-    .q-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 20px 16px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    .q-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: #4f46e5;
-      margin-bottom: 8px;
-      display: block;
-    }
-    .q-text {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.6;
-      color: #0f172a;
-      word-break: keep-all;
-      white-space: pre-line;
-    }
-
-    /* 객관식 옵션 */
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #1e293b;
-      cursor: pointer;
-      transition: 0.15s;
-      line-height: 1.4;
-      word-break: keep-all;
-    }
-    .opt-btn:hover:not(:disabled) { border-color: #6366f1; background: #f5f3ff; }
-    .opt-btn.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
-    .opt-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
-    .opt-btn:disabled { cursor: default; }
-
-    .explain-box {
-      background: #fefce8;
-      border: 1px solid #fde047;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #713f12;
-      margin-bottom: 14px;
-      word-break: keep-all;
-      white-space: pre-line;
-    }
-
-    /* 보고 설명하기 (플립 카드) 전용 스타일 */
-    .study-section-label {
-      display: inline-block;
-      background: #eef2ff;
-      color: #4338ca;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
       margin-bottom: 10px;
     }
-    .study-back {
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-      text-align: left;
-      line-height: 1.6;
-      font-size: 14px;
-      color: #14532d;
-      word-break: keep-all;
-    }
-    .study-row {
-      margin-bottom: 10px;
-    }
-    .study-row:last-child { margin-bottom: 0; }
-    .study-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: #166534;
-      margin-bottom: 2px;
-      letter-spacing: 0.2px;
-    }
-    .nav-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    /* 버튼 */
-    .primary-btn {
-      width: 100%;
-      padding: 14px;
-      background: #4f46e5;
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 8px;
-    }
-    .toggle-btn {
-      width: 100%;
-      padding: 14px;
-      background: #0f766e;
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-    .secondary-btn {
-      width: 100%;
-      padding: 12px;
-      background: #f1f5f9;
-      color: #334155;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .result-box {
-      text-align: center;
-      padding: 20px 10px;
-    }
-    .score {
-      font-size: 42px;
-      font-weight: 800;
-      color: #4f46e5;
-      margin: 10px 0;
-    }
-    .mode-switch {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .ch-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .chip {
       font-size: 12px;
       padding: 6px 12px;
@@ -264,11 +85,124 @@
       cursor: pointer;
       font-weight: 600;
     }
-    .chip.active {
-      background: #4f46e5;
-      color: #fff;
-      border-color: #4f46e5;
+    .chip.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .mode-switch { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+
+    .q-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      text-align: center;
     }
+    .q-tag { font-size: 12px; font-weight: 700; color: #4f46e5; margin-bottom: 6px; display: block; }
+    .q-text { font-size: 16px; font-weight: 700; line-height: 1.6; color: #0f172a; word-break: keep-all; white-space: pre-line; }
+
+    /* 객관식 옵션 */
+    .options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .opt-btn.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .opt-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .opt-btn:disabled { cursor: default; }
+
+    .explain-box {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #713f12;
+      margin-bottom: 12px;
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    /* 보고 설명하기 */
+    .study-section-label {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .study-back {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: left;
+      line-height: 1.6;
+      font-size: 14px;
+      color: #14532d;
+      word-break: keep-all;
+    }
+    .study-row { margin-bottom: 8px; }
+    .study-row:last-child { margin-bottom: 0; }
+    .study-label { display: block; font-size: 11px; font-weight: 800; color: #166534; margin-bottom: 2px; }
+
+    /* 타이핑 자동 채점 */
+    .typing-area {
+      width: 100%;
+      min-height: 110px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .typing-area:focus { outline: none; border-color: #4f46e5; }
+    .grade-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+    .grade-score { font-size: 16px; font-weight: 800; color: #4f46e5; margin-bottom: 6px; }
+    .w-ok { color: #15803d; font-weight: 700; }
+    .w-miss { color: #dc2626; font-weight: 700; background: #fee2e2; padding: 0 3px; border-radius: 4px; }
+
+    .nav-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+    .primary-btn {
+      width: 100%; padding: 13px; background: #4f46e5; color: #fff;
+      border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 8px;
+    }
+    .toggle-btn {
+      width: 100%; padding: 13px; background: #0f766e; color: #fff;
+      border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;
+    }
+    .secondary-btn {
+      width: 100%; padding: 11px; background: #f1f5f9; color: #334155;
+      border: none; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .result-box { text-align: center; padding: 20px 10px; }
+    .score { font-size: 42px; font-weight: 800; color: #4f46e5; margin: 10px 0; }
   </style>
 </head>
 <body>
@@ -276,7 +210,7 @@
     <div class="header">
       <span class="badge">2028 천국 제사장 고시 대비</span>
       <h1>인 맞은 자 완성 퀴즈</h1>
-      <p>계시록 전장 제목 · 보고 설명하기 · 괄호 넣기</p>
+      <p>전장 제목 · 보고 설명 · 괄호 넣기 · 타이핑 검증</p>
     </div>
 
     <!-- 메인 메뉴 -->
@@ -297,48 +231,42 @@
           <span class="title">2. 제목→장 찾기</span>
           <span class="sub">역방향 집중 훈련</span>
         </button>
-        <button class="menu-btn" onclick="startStudyMode()">
+        <button class="menu-btn" onclick="startStudyMode(1)">
           <span class="icon">🗣️</span>
           <span class="title">3. 보고 설명하기</span>
-          <span class="sub">계 1장 (1~20절 카드)</span>
+          <span class="sub">계 1~2장 카드</span>
         </button>
-        <button class="menu-btn" onclick="startQuiz('blank')">
+        <button class="menu-btn" onclick="startBlankMenu(1)">
           <span class="icon">✍️</span>
-          <span class="title">4. 괄호 넣기 (2단계)</span>
-          <span class="sub">계 1장 (20문항)</span>
+          <span class="title">4. 괄호 넣기</span>
+          <span class="sub">계 1~2장 퀴즈</span>
+        </button>
+        <button class="menu-btn full" onclick="startTypingMode(1)">
+          <span class="icon">⌨️</span>
+          <span class="title">5. 타이핑 자동 채점 (3단계 실전)</span>
+          <span class="sub">안 보고 직접 입력 → 일치율·오탈자 자동 표시 (계 1~2장)</span>
         </button>
       </div>
     </div>
 
-    <!-- 3번 메뉴: 보고 설명하기 (앞면/뒷면 카드) -->
+    <!-- 3번: 보고 설명하기 -->
     <div id="study-screen" class="hidden">
+      <div class="ch-tabs" id="study-ch-tabs"></div>
       <div class="progress-bar">
-        <span id="study-label">계 1장 보고 설명하기</span>
+        <span id="study-label">보고 설명하기</span>
         <span id="study-progress">1 / 20</span>
       </div>
       <div class="q-card" style="text-align: left;">
-        <span class="study-section-label" id="study-section">계 1:1~8 계시록 전장의 요약과 결론</span>
-        <span class="q-tag" id="study-ref">계 1:1</span>
-        <div class="q-text" id="study-front" style="font-size: 16px; font-weight: 600;">성구 본문</div>
+        <span class="study-section-label" id="study-section"></span>
+        <span class="q-tag" id="study-ref"></span>
+        <div class="q-text" id="study-front" style="font-size: 16px; font-weight: 600;"></div>
       </div>
-
       <button class="toggle-btn" id="toggle-back-btn" onclick="toggleStudyBack()">설명·키워드·실체 보기</button>
-
       <div class="study-back hidden" id="study-back">
-        <div class="study-row">
-          <span class="study-label">핵심 키워드</span>
-          <div id="study-keywords"></div>
-        </div>
-        <div class="study-row">
-          <span class="study-label">비유 풀이 · 한 줄 설명</span>
-          <div id="study-desc"></div>
-        </div>
-        <div class="study-row">
-          <span class="study-label">실체(증거) 메모</span>
-          <div id="study-reality"></div>
-        </div>
+        <div class="study-row"><span class="study-label">핵심 키워드</span><div id="study-keywords"></div></div>
+        <div class="study-row"><span class="study-label">비유 풀이 · 한 줄 설명</span><div id="study-desc"></div></div>
+        <div class="study-row"><span class="study-label">실체(증거) 메모</span><div id="study-reality"></div></div>
       </div>
-
       <div class="nav-pair">
         <button class="secondary-btn" onclick="moveStudy(-1)">← 이전 절</button>
         <button class="primary-btn" style="margin-bottom:0;" onclick="moveStudy(1)">다음 절 →</button>
@@ -346,15 +274,40 @@
       <button class="secondary-btn" onclick="goHome()">← 메뉴로 돌아가기</button>
     </div>
 
-    <!-- 객관식 퀴즈 화면 -->
-    <div id="quiz-screen" class="hidden">
+    <!-- 5번: 타이핑 자동 채점 -->
+    <div id="typing-screen" class="hidden">
+      <div class="ch-tabs" id="typing-ch-tabs"></div>
       <div class="progress-bar">
-        <span id="cat-label">전장 제목 암기</span>
-        <span id="q-progress">1 / 5</span>
+        <span id="typing-label">타이핑 자동 채점</span>
+        <span id="typing-progress">1 / 20</span>
       </div>
       <div class="q-card">
-        <span class="q-tag" id="q-tag">계시록 전장 제목</span>
-        <div class="q-text" id="q-text">문제 내용</div>
+        <span class="q-tag" id="typing-ref">계 1:1</span>
+        <div class="q-text" id="typing-hint" style="font-size:14px; font-weight:600; color:#475569;"></div>
+      </div>
+      <textarea class="typing-area" id="typing-input" placeholder="여기에 기억나는 본문을 그대로 타이핑하세요..."></textarea>
+      <button class="primary-btn" onclick="gradeTyping()">자동 채점하기</button>
+      <div class="grade-box hidden" id="grade-box">
+        <div class="grade-score" id="grade-score"></div>
+        <div id="grade-diff"></div>
+      </div>
+      <div class="nav-pair">
+        <button class="secondary-btn" onclick="moveTyping(-1)">← 이전 절</button>
+        <button class="toggle-btn" style="margin-bottom:0;" onclick="moveTyping(1)">다음 절 →</button>
+      </div>
+      <button class="secondary-btn" onclick="goHome()">← 메뉴로 돌아가기</button>
+    </div>
+
+    <!-- 객관식 퀴즈 화면 (1, 2, 4번) -->
+    <div id="quiz-screen" class="hidden">
+      <div class="ch-tabs hidden" id="blank-ch-tabs"></div>
+      <div class="progress-bar">
+        <span id="cat-label"></span>
+        <span id="q-progress"></span>
+      </div>
+      <div class="q-card">
+        <span class="q-tag" id="q-tag"></span>
+        <div class="q-text" id="q-text"></div>
       </div>
       <div class="options" id="options-box"></div>
       <div class="explain-box hidden" id="explain-box"></div>
@@ -374,361 +327,52 @@
     </div>
   </div>
 
+  <!-- 분리된 문제/본문 데이터 파일 연결 -->
+  <script src="data.js"></script>
   <script>
-    // 1. 계시록 전장 제목 원본 데이터 (총 23개)
-    const revTitles = [
-      { ch: "계 1:1~8", title: "계시록 전장의 요약과 결론" },
-      { ch: "계 1:9~20", title: "계시록 사건의 시작과 일곱 별과 일곱 금 촛대의 비밀" },
-      { ch: "계 2장", title: "일곱 교회 사자에게 보낸 편지" },
-      { ch: "계 3장", title: "일곱 교회 사자에게 보낸 편지" },
-      { ch: "계 4장", title: "영계 하나님의 보좌와 계열" },
-      { ch: "계 5장", title: "일곱 인으로 봉한 책" },
-      { ch: "계 6장", title: "배도한 선천 해·달·별에 대한 심판" },
-      { ch: "계 7장", title: "새 창조된 영적 새 이스라엘 열두 지파" },
-      { ch: "계 8장", title: "마지막 인과 일곱 나팔" },
-      { ch: "계 9장", title: "무저갱의 황충과 범죄한 천사" },
-      { ch: "계 10장", title: "하늘에서 온 계시 책과 약속의 목자" },
-      { ch: "계 11장", title: "두 증인과 일곱째 나팔" },
-      { ch: "계 12장", title: "용과 하나님과의 전쟁" },
-      { ch: "계 13장", title: "짐승에게 표 받고 배도한 선민" },
-      { ch: "계 14장", title: "처음 익은 열매 시온산 십사만 사천" },
-      { ch: "계 15장", title: "만국이 와서 경배할 증거장막 성전" },
-      { ch: "계 16장", title: "진노의 일곱 대접" },
-      { ch: "계 17장", title: "마귀의 양식 음행의 포도주" },
-      { ch: "계 18장", title: "만국을 무너뜨린 사단과의 결혼" },
-      { ch: "계 19장", title: "영육 어린양의 혼인 잔치" },
-      { ch: "계 20장", title: "순교의 영과 산 자의 첫째 부활" },
-      { ch: "계 21장", title: "약속한 새 하늘 새 땅 신천지" },
-      { ch: "계 22장", title: "생명나무가 있는 거룩한 성" }
-    ];
-
-    // 3. 계시록 1장 (개역한글) 보고 설명하기 카드 데이터
-    const rev1Study = [
-      {
-        section: "계 1:1~8 계시록 전장의 요약과 결론",
-        ref: "계 1:1",
-        text: "예수 그리스도의 계시라 이는 하나님이 그에게 주사 반드시 속히 될 일을 그 종들에게 보이시려고 그 천사를 그 종 요한에게 보내어 지시하신 것이라",
-        keywords: "계시 전달 순서 (하나님 → 예수님 → 천사 → 요한 → 종들)",
-        desc: "요한계시록은 하나님이 예수님께 주시고, 예수님이 천사를 통해 요한에게 지시하여 종들에게 보이신 예언과 성취의 계시 말씀입니다.",
-        reality: "이루어질 때 전달받는 약속의 목자(요한 격)를 통해 오늘날 종들에게 증거되는 흐름으로 설명하세요."
-      },
-      {
-        section: "계 1:1~8 계시록 전장의 요약과 결론",
-        ref: "계 1:2",
-        text: "요한은 하나님의 말씀과 예수 그리스도의 증거 곧 자기의 본 것을 다 증거하였느니라",
-        keywords: "하나님의 말씀, 예수 그리스도의 증거, 자기의 본 것",
-        desc: "요한은 들은 것과 환상뿐 아니라 실제로 자기 눈으로 보고 들은 계시 사건 전부를 빠짐없이 증거했습니다.",
-        reality: "계시록이 성취될 때 실제로 보고 들은 증인이 나타나 실상을 증거합니다."
-      },
-      {
-        section: "계 1:1~8 계시록 전장의 요약과 결론",
-        ref: "계 1:3",
-        text: "이 예언의 말씀을 읽는 자와 듣는 자들과 그 가운데 기록한 것을 지키는 자들이 복이 있나니 때가 가까움이라",
-        keywords: "읽는 자, 듣는 자, 지키는 자, 복, 때가 가까움",
-        desc: "예언이 이루어질 때에는 기록된 말씀을 읽고 듣고 그대로 지키는 자들이 참된 복을 받습니다.",
-        reality: "재림 때 성취된 계시 말씀을 깨닫고 지키는 성도들이 받는 복을 연결해 설명하세요."
-      },
-      {
-        section: "계 1:1~8 계시록 전장의 요약과 결론",
-        ref: "계 1:4",
-        text: "요한은 아시아에 있는 일곱 교회에 편지하노니 이제도 계시고 전에도 계시고 장차 오실 이와 그 보좌 앞에 일곱 영과",
-        keywords: "아시아 일곱 교회, 영원하신 하나님, 보좌 앞 일곱 영",
-        desc: "편지를 받는 대상은 아시아의 일곱 교회이며, 보낸 분은 전에도 계시고 이제도 계시고 장차 오실 하나님과 보좌 앞의 일곱 영입니다.",
-        reality: "구약의 일곱 교회·일곱 영의 비유를 따라 재림 때 나타난 일곱 금 촛대 교회(장막)를 언급해 설명하세요."
-      },
-      {
-        section: "계 1:1~8 계시록 전장의 요약과 결론",
-        ref: "계 1:5",
-        text: "또 충성된 증인으로 죽은 자들 가운데서 먼저 나시고 땅의 임금들의 머리가 되신 예수 그리스도로 말미암아 은혜와 평강이 너희에게 있기를 원하노라 우리를 사랑하사 그의 피로 우리 죄에서 우리를 해방하시고",
-        keywords: "충성된 증인, 먼저 나신 분, 피로 죄에서 해방",
-        desc: "예수님은 죽은 자 가운데서 먼저 부활하시고 만왕의 왕이 되셨으며, 그 보혈로 우리 죄를 해방해 주셨습니다.",
-        reality: "예수님의 희생과 피의 언약이 오늘날 죄 사함과 구원의 근본임을 분명히 말하세요."
-      },
-      {
-        section: "계 1:1~8 계시록 전장의 요약과 결론",
-        ref: "계 1:6",
-        text: "그 아버지 하나님을 위하여 우리를 나라와 제사장으로 삼으신 그에게 영광과 능력이 세세토록 있기를 원하노라 아멘",
-        keywords: "나라와 제사장, 영광과 능력, 아멘",
-        desc: "피로 죄에서 해방하신 목적은 우리를 하나님의 나라와 제사장으로 삼으시기 위함입니다.",
-        reality: "계시록이 완성될 때 세워지는 하나님의 새 나라와 제사장(인 맞은 자)을 연결해 설명하세요."
-      },
-      {
-        section: "계 1:1~8 계시록 전장의 요약과 결론",
-        ref: "계 1:7",
-        text: "볼찌어다 구름을 타고 오시리라 각인의 눈이 그를 보겠고 그를 찌른 자들도 볼터이요 땅에 있는 모든 족속이 그를 인하여 애곡하리니 그러하리라 아멘",
-        keywords: "구름을 타고 오심, 각인의 눈, 찌른 자들, 애곡",
-        desc: "예수님이 영계로 임하시는 모습을 비유로 '구름을 타고 오신다'고 표현하며, 결국 모든 사람이 알게 되고 깨닫지 못한 자들이 애곡합니다.",
-        reality: "육적 구름이 아닌 영적 구름(영체·천사)으로 오시는 재림의 의미와 사건을 설명하세요."
-      },
-      {
-        section: "계 1:1~8 계시록 전장의 요약과 결론",
-        ref: "계 1:8",
-        text: "주 하나님이 가라사대 나는 알파와 오메가라 이제도 있고 전에도 있었고 장차 올 자요 전능한 자라 하시더라",
-        keywords: "알파와 오메가, 시작과 끝, 전능한 하나님",
-        desc: "하나님은 처음(알파)과 끝(오메가)이 되시며, 말씀하신 예언을 반드시 이루시는 전능한 분이십니다.",
-        reality: "계 1:1~8 결론: 하나님께서 약속하신 것을 반드시 완성하신다는 확신을 강조하세요."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:9",
-        text: "나 요한은 너희 형제요 예수의 환난과 나라와 참음에 동참하는 자라 하나님의 말씀과 예수의 증거를 인하여 밧모라 하는 섬에 있었더니",
-        keywords: "나 요한, 환난·나라·참음, 밧모 섬",
-        desc: "요한은 말씀과 증거 때문에 밧모 섬에서 환난을 겪으며 계시를 받기 시작했습니다.",
-        reality: "오늘날 사도 요한의 입장에서 계시를 받아 증거하는 사건의 출발점을 연결해 보세요."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:10",
-        text: "주의 날에 내가 성령에 감동하여 내 뒤에서 나는 나팔 소리 같은 큰 음성을 들으니",
-        keywords: "주의 날, 성령 감동, 나팔 소리 같은 큰 음성",
-        desc: "주의 날에 성령에 감동된 요한이 뒤에서 들리는 나팔 소리 같은 큰 음성을 들었습니다.",
-        reality: "나팔 소리는 크고 분명한 알림의 음성으로, 사건의 시작을 알리는 장면입니다."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:11",
-        text: "가로되 너 보는 것을 책에 써서 에베소, 서머나, 버가모, 두아디라, 사데, 빌라델비아, 라오디게아 일곱 교회에 보내라 하시기로",
-        keywords: "책에 써서 보내라, 일곱 교회 이름 암기",
-        desc: "에·서·버·두·사·빌·라 일곱 교회에 본 것을 책(편지)에 기록해 보내라는 명령입니다.",
-        reality: "일곱 교회 이름을 순서대로 막힘없이 말하고, 2~3장 편지의 수신처임을 짚어주세요."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:12",
-        text: "몸을 돌이켜 나더러 말한 음성을 알아 보려고 하여 돌이킬 때에 일곱 금 촛대를 보았는데",
-        keywords: "몸을 돌이킴, 일곱 금 촛대",
-        desc: "음성을 알아보려 돌아보았을 때 요한이 가장 먼저 본 것은 일곱 금 촛대였습니다.",
-        reality: "20절에서 직접 풀이하듯 일곱 금 촛대는 곧 '일곱 교회'입니다."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:13",
-        text: "촛대 사이에 인자 같은 이가 발에 끌리는 옷을 입고 가슴에 금띠를 띠고",
-        keywords: "촛대 사이, 인자 같은 이, 발에 끌리는 옷, 금띠",
-        desc: "일곱 교회(촛대) 가운데 서 계신 분은 제사장·왕의 복장을 하신 인자 같은 예수님입니다.",
-        reality: "그 교회의 주인이 예수님이며 친히 다스리시고 살피신다는 뜻입니다."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:14",
-        text: "그 머리와 털의 희기가 흰 양털 같고 눈 같으며 그의 눈은 불꽃 같고",
-        keywords: "흰 머리·털(순결·영원·지혜), 불꽃 같은 눈(감찰·심판)",
-        desc: "흰 양털과 눈 같은 머리는 거룩함과 영원한 지혜를, 불꽃 같은 눈은 모든 것을 꿰뚫어 보시고 감찰하시는 권능을 뜻합니다.",
-        reality: "감춰진 것까지 다 보시는 주님의 눈을 생각하며 설명하세요."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:15",
-        text: "그의 발은 풀무에 단련한 빛난 주석 같고 그의 음성은 많은 물 소리와 같으며",
-        keywords: "빛난 주석 같은 발, 많은 물 소리 같은 음성",
-        desc: "빛난 주석 같은 발은 흔들림 없는 심판과 단련을, 많은 물 소리 같은 음성은 온 세상에 울려 퍼지는 위엄 있는 말씀을 뜻합니다.",
-        reality: "약속하신 말씀이 맑고 크게 전파되는 권세를 연결해 보세요."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:16",
-        text: "그 오른손에 일곱 별이 있고 그 입에서 좌우에 날선 검이 나오고 그 얼굴은 해가 힘있게 비취는것 같더라",
-        keywords: "오른손 일곱 별, 좌우에 날선 검, 해 같은 얼굴",
-        desc: "오른손의 일곱 별은 주님의 권세 아래 있는 사자들, 입의 날선 검은 심판과 진리의 말씀, 해 같은 얼굴은 영광의 빛을 의미합니다.",
-        reality: "검=말씀(히 4:12), 해=빛/영광의 비유를 떠올리며 매끄럽게 풀어보세요."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:17",
-        text: "내가 볼때에 그 발앞에 엎드러져 죽은 자 같이 되매 그가 오른손을 내게 얹고 가라사대 두려워 말라 나는 처음이요 나중이니",
-        keywords: "죽은 자 같이 엎드러짐, 오른손 안수, 두려워 말라, 처음이요 나중",
-        desc: "주님의 위엄에 압도되어 엎드린 요한에게 예수님이 오른손을 얹어 위로하시고 사명을 맡기십니다.",
-        reality: "택하신 종에게 힘과 권세를 주어 사명을 감당하게 하시는 장면입니다."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:18",
-        text: "곧 산 자라 내가 전에 죽었었노라 볼찌어다 이제 세세토록 살아 있어 사망과 음부의 열쇠를 가졌노니",
-        keywords: "산 자, 사망과 음부의 열쇠",
-        desc: "십자가에서 죽으셨다가 부활하셔서 세세토록 살아 계시며, 생명과 구원의 결정권(열쇠)을 친히 쥐고 계십니다.",
-        reality: "사망에서 생명으로 옮길 권세가 오직 예수님께 있음을 강조하세요."
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:19",
-        text: "그러므로 네 본 것과 이제 있는 일과 장차 될 일을 기록하라",
-        keywords: "본 것(계 1장), 이제 있는 일(계 2~3장), 장차 될 일(계 4~22장)",
-        desc: "요한계시록 전체 구조의 핵심! 본 것, 이제 있는 일, 장차 될 일의 3단계로 기록하라는 명령입니다.",
-        reality: "계시록 전체 전개도의 큰 뼈대가 바로 이 19절 한 절에 담겨 있다고 설명하세요!"
-      },
-      {
-        section: "계 1:9~20 사건의 시작과 일곱 별·일곱 금 촛대의 비밀",
-        ref: "계 1:20",
-        text: "네 본 것은 내 오른손에 일곱 별의 비밀과 일곱 금 촛대라 일곱 별은 일곱 교회의 사자요 일곱 촛대는 일곱 교회니라",
-        keywords: "일곱 별 = 일곱 교회의 사자, 일곱 금 촛대 = 일곱 교회",
-        desc: "12절과 16절에 나온 비밀을 예수님이 직접 풀어주신 구절입니다. 별은 사자(목자), 금 촛대는 교회(장막)를 뜻합니다.",
-        reality: "앞으로 2~3장(일곱 교회 사자에게 보내는 편지)으로 자연스럽게 이어지는 연결고리입니다."
-      }
-    ];
-
-    // 4. 계시록 1장 (1~20절) 괄호 넣기 20문항
-    const blankQuestions = [
-      {
-        tag: "계 1:1 괄호 넣기",
-        q: "예수 그리스도의 계시라 이는 하나님이 그에게 주사 반드시 속히 될 일을 그 (        )에게 보이시려고 그 천사를 그 종 요한에게 보내어 지시하신 것이라",
-        options: ["종들", "장로들", "제사장들", "만국"],
-        answer: 0,
-        explain: "정답: 종들\n계 1:1 — 하나님 → 예수님 → 천사 → 요한 → 종들 순서로 전달됩니다."
-      },
-      {
-        tag: "계 1:2 괄호 넣기",
-        q: "요한은 하나님의 말씀과 예수 그리스도의 증거 곧 자기의 (        ) 것을 다 증거하였느니라",
-        options: ["들은", "본", "깨달은", "배운"],
-        answer: 1,
-        explain: "정답: 본\n계 1:2 — 요한은 자기의 '본 것'을 다 증거했습니다."
-      },
-      {
-        tag: "계 1:3 괄호 넣기",
-        q: "이 예언의 말씀을 읽는 자와 듣는 자들과 그 가운데 기록한 것을 (        ) 자들이 복이 있나니 때가 가까움이라",
-        options: ["외우는", "전하는", "지키는", "쓰는"],
-        answer: 2,
-        explain: "정답: 지키는\n계 1:3 — 읽는 자, 듣는 자, 지키는 자가 복이 있습니다."
-      },
-      {
-        tag: "계 1:4 괄호 넣기",
-        q: "요한은 아시아에 있는 일곱 교회에 편지하노니 이제도 계시고 전에도 계시고 장차 오실 이와 그 보좌 앞에 (        ) 영과",
-        options: ["네", "일곱", "열두", "스물넷"],
-        answer: 1,
-        explain: "정답: 일곱\n계 1:4 — 보좌 앞에 '일곱' 영이 있습니다."
-      },
-      {
-        tag: "계 1:5 괄호 넣기",
-        q: "우리를 사랑하사 그의 (        )로 우리 죄에서 우리를 해방하시고",
-        options: ["말씀", "권세", "피", "빛"],
-        answer: 2,
-        explain: "정답: 피\n계 1:5 — 그의 '피'로 우리 죄에서 우리를 해방하셨습니다."
-      },
-      {
-        tag: "계 1:6 괄호 넣기",
-        q: "그 아버지 하나님을 위하여 우리를 (        )와 제사장으로 삼으신 그에게 영광과 능력이 세세토록 있기를 원하노라 아멘",
-        options: ["나라", "왕", "성전", "백성"],
-        answer: 0,
-        explain: "정답: 나라\n계 1:6 — 우리를 '나라'와 제사장으로 삼으셨습니다."
-      },
-      {
-        tag: "계 1:7 괄호 넣기",
-        q: "볼찌어다 (        )을 타고 오시리라 각인의 눈이 그를 보겠고 그를 찌른 자들도 볼터이요",
-        options: ["흰 말", "구름", "바람", "불수레"],
-        answer: 1,
-        explain: "정답: 구름\n계 1:7 — 볼찌어다 '구름'을 타고 오시리라."
-      },
-      {
-        tag: "계 1:8 괄호 넣기",
-        q: "주 하나님이 가라사대 나는 (        )라 이제도 있고 전에도 있었고 장차 올 자요 전능한 자라 하시더라",
-        options: ["빛과 어두움", "처음과 나중", "알파와 오메가", "시작과 끝"],
-        answer: 2,
-        explain: "정답: 알파와 오메가\n계 1:8 — 나는 '알파와 오메가'라."
-      },
-      {
-        tag: "계 1:9 괄호 넣기",
-        q: "하나님의 말씀과 예수의 증거를 인하여 (        )라 하는 섬에 있었더니",
-        options: ["구브로", "그레데", "밧모", "멜리데"],
-        answer: 2,
-        explain: "정답: 밧모\n계 1:9 — '밧모'라 하는 섬에 있었습니다."
-      },
-      {
-        tag: "계 1:10 괄호 넣기",
-        q: "주의 날에 내가 성령에 감동하여 내 뒤에서 나는 (        ) 같은 큰 음성을 들으니",
-        options: ["우뢰 소리", "나팔 소리", "사자 소리", "많은 물 소리"],
-        answer: 1,
-        explain: "정답: 나팔 소리\n계 1:10 — 내 뒤에서 나는 '나팔 소리' 같은 큰 음성을 들었습니다."
-      },
-      {
-        tag: "계 1:11 괄호 넣기",
-        q: "가로되 너 보는 것을 책에 써서 에베소, 서머나, 버가모, 두아디라, 사데, (        ), 라오디게아 일곱 교회에 보내라 하시기로",
-        options: ["안디옥", "고린도", "빌라델비아", "데살로니가"],
-        answer: 2,
-        explain: "정답: 빌라델비아\n계 1:11 — 에·서·버·두·사·빌·라 순서입니다."
-      },
-      {
-        tag: "계 1:12 괄호 넣기",
-        q: "몸을 돌이켜 나더러 말한 음성을 알아 보려고 하여 돌이킬 때에 (        )를 보았는데",
-        options: ["일곱 금 촛대", "일곱 별", "유리 바다", "네 생물"],
-        answer: 0,
-        explain: "정답: 일곱 금 촛대\n계 1:12 — 돌이킬 때에 '일곱 금 촛대'를 보았습니다."
-      },
-      {
-        tag: "계 1:13 괄호 넣기",
-        q: "촛대 사이에 인자 같은 이가 발에 끌리는 옷을 입고 가슴에 (        )를 띠고",
-        options: ["세마포", "금띠", "홍포", "가죽띠"],
-        answer: 1,
-        explain: "정답: 금띠\n계 1:13 — 가슴에 '금띠'를 띠고 계셨습니다."
-      },
-      {
-        tag: "계 1:14 괄호 넣기",
-        q: "그 머리와 털의 희기가 흰 양털 같고 눈 같으며 그의 눈은 (        ) 같고",
-        options: ["수정", "불꽃", "해", "별"],
-        answer: 1,
-        explain: "정답: 불꽃\n계 1:14 — 그의 눈은 '불꽃' 같았습니다."
-      },
-      {
-        tag: "계 1:15 괄호 넣기",
-        q: "그의 발은 풀무에 단련한 빛난 (        ) 같고 그의 음성은 많은 물 소리와 같으며",
-        options: ["은", "금", "주석", "정금"],
-        answer: 2,
-        explain: "정답: 주석\n계 1:15 — 풀무에 단련한 빛난 '주석' 같았습니다."
-      },
-      {
-        tag: "계 1:16 괄호 넣기",
-        q: "그 오른손에 일곱 별이 있고 그 입에서 (        )이 나오고 그 얼굴은 해가 힘있게 비취는것 같더라",
-        options: ["불꽃", "좌우에 날선 검", "생명의 말씀", "두려운 음성"],
-        answer: 1,
-        explain: "정답: 좌우에 날선 검\n계 1:16 — 그 입에서 '좌우에 날선 검'이 나왔습니다."
-      },
-      {
-        tag: "계 1:17 괄호 넣기",
-        q: "그가 (        )을 내게 얹고 가라사대 두려워 말라 나는 처음이요 나중이니",
-        options: ["왼손", "오른손", "금지팡이", "인장"],
-        answer: 1,
-        explain: "정답: 오른손\n계 1:17 — 그가 '오른손'을 내게 얹고 말씀하셨습니다."
-      },
-      {
-        tag: "계 1:18 괄호 넣기",
-        q: "이제 세세토록 살아 있어 (        )의 열쇠를 가졌노니",
-        options: ["천국과 지옥", "사망과 음부", "생명과 빛", "하늘과 땅"],
-        answer: 1,
-        explain: "정답: 사망과 음부\n계 1:18 — '사망과 음부'의 열쇠를 가졌노니."
-      },
-      {
-        tag: "계 1:19 괄호 넣기",
-        q: "그러므로 네 (        ) 것과 이제 있는 일과 장차 될 일을 기록하라",
-        options: ["들은", "본", "깨달은", "받은"],
-        answer: 1,
-        explain: "정답: 본\n계 1:19 — 네 '본 것'과 이제 있는 일과 장차 될 일을 기록하라."
-      },
-      {
-        tag: "계 1:20 괄호 넣기",
-        q: "일곱 별은 일곱 교회의 (        )요 일곱 촛대는 일곱 교회니라",
-        options: ["장로", "사자", "성도", "기둥"],
-        answer: 1,
-        explain: "정답: 사자\n계 1:20 — 일곱 별은 일곱 교회의 '사자'요 일곱 촛대는 일곱 교회니라."
-      }
-    ];
-
     let questionCount = 5;
     let currentCategory = "titles";
+    let currentBlankCh = 1;
     let quizList = [];
     let currentIndex = 0;
     let score = 0;
-    let studyIndex = 0;
 
-    function shuffle(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
+    let currentStudyCh = 1;
+    let studyIndex = 0;
+    let currentTypingCh = 1;
+    let typingIndex = 0;
+
+    const chapterKeys = Object.keys(studyData).map(Number);
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    function hideAll() {
+      ["menu-screen", "study-screen", "typing-screen", "quiz-screen", "result-screen"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
     }
 
     function setQuestionCount(num) {
       questionCount = num;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll(".mode-switch .chip").forEach(c => c.classList.remove("active"));
       if (num === 5) document.getElementById("mode-5").classList.add("active");
       else if (num === 10) document.getElementById("mode-10").classList.add("active");
       else document.getElementById("mode-all").classList.add("active");
     }
 
+    function renderChapterTabs(containerId, activeCh, onSelect) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      chapterKeys.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (ch === activeCh ? " active" : "");
+        btn.textContent = `계 ${ch}장`;
+        btn.onclick = () => onSelect(ch);
+        box.appendChild(btn);
+      });
+    }
+
+    // 1~2번: 제목 퀴즈
     function buildTitleQuestions(reverse = false) {
       const uniqueTitles = [...new Set(revTitles.map(item => item.title))];
       return revTitles.map(item => {
@@ -750,68 +394,31 @@
             q: `“${item.title}”\n(이 제목에 해당하는 장은?)`,
             options,
             answer: options.indexOf(item.ch),
-            explain: `정답: ${item.ch} — ${item.title}${item.ch === "계 2장" || item.ch === "계 3장" ? " (계 2~3장 공통 제목)" : ""}`
+            explain: `정답: ${item.ch} — ${item.title}`
           };
         }
       });
-    }
-
-    function startStudyMode() {
-      studyIndex = 0;
-      document.getElementById("menu-screen").classList.add("hidden");
-      document.getElementById("quiz-screen").classList.add("hidden");
-      document.getElementById("result-screen").classList.add("hidden");
-      document.getElementById("study-screen").classList.remove("hidden");
-      renderStudyCard();
-    }
-
-    function renderStudyCard() {
-      const item = rev1Study[studyIndex];
-      document.getElementById("study-progress").textContent = `${studyIndex + 1} / ${rev1Study.length}`;
-      document.getElementById("study-section").textContent = item.section;
-      document.getElementById("study-ref").textContent = item.ref;
-      document.getElementById("study-front").textContent = item.text;
-      document.getElementById("study-keywords").textContent = item.keywords;
-      document.getElementById("study-desc").textContent = item.desc;
-      document.getElementById("study-reality").textContent = item.reality;
-      document.getElementById("study-back").classList.add("hidden");
-      document.getElementById("toggle-back-btn").textContent = "설명·키워드·실체 보기";
-    }
-
-    function toggleStudyBack() {
-      const back = document.getElementById("study-back");
-      const btn = document.getElementById("toggle-back-btn");
-      if (back.classList.contains("hidden")) {
-        back.classList.remove("hidden");
-        btn.textContent = "설명 숨기기 (안 보고 말해보기)";
-      } else {
-        back.classList.add("hidden");
-        btn.textContent = "설명·키워드·실체 보기";
-      }
-    }
-
-    function moveStudy(step) {
-      const next = studyIndex + step;
-      if (next >= 0 && next < rev1Study.length) {
-        studyIndex = next;
-        renderStudyCard();
-      }
     }
 
     function startQuiz(cat) {
       currentCategory = cat;
       let pool = [];
       let label = "";
+      const blankTabs = document.getElementById("blank-ch-tabs");
 
       if (cat === "titles") {
         pool = buildTitleQuestions(false);
         label = "1. 전장 제목 암기";
+        blankTabs.classList.add("hidden");
       } else if (cat === "titles_rev") {
         pool = buildTitleQuestions(true);
         label = "2. 제목→장 찾기";
+        blankTabs.classList.add("hidden");
       } else {
-        pool = blankQuestions;
-        label = "4. 괄호 넣기 (계 1장)";
+        pool = blankData[currentBlankCh] || [];
+        label = `4. 괄호 넣기 (계 ${currentBlankCh}장)`;
+        blankTabs.classList.remove("hidden");
+        renderChapterTabs("blank-ch-tabs", currentBlankCh, (ch) => startBlankMenu(ch));
       }
 
       pool = shuffle(pool);
@@ -820,11 +427,14 @@
       score = 0;
 
       document.getElementById("cat-label").textContent = label;
-      document.getElementById("menu-screen").classList.add("hidden");
-      document.getElementById("study-screen").classList.add("hidden");
-      document.getElementById("result-screen").classList.add("hidden");
+      hideAll();
       document.getElementById("quiz-screen").classList.remove("hidden");
       renderQuestion();
+    }
+
+    function startBlankMenu(ch) {
+      currentBlankCh = ch;
+      startQuiz("blank");
     }
 
     function renderQuestion() {
@@ -850,19 +460,12 @@
       const q = quizList[currentIndex];
       const buttons = document.querySelectorAll(".opt-btn");
       buttons.forEach(b => b.disabled = true);
-
-      if (idx === q.answer) {
-        btn.classList.add("correct");
-        score++;
-      } else {
-        btn.classList.add("wrong");
-        buttons[q.answer].classList.add("correct");
-      }
+      if (idx === q.answer) { btn.classList.add("correct"); score++; }
+      else { btn.classList.add("wrong"); buttons[q.answer].classList.add("correct"); }
 
       const exp = document.getElementById("explain-box");
       exp.textContent = q.explain;
       exp.classList.remove("hidden");
-
       const nextBtn = document.getElementById("next-btn");
       nextBtn.textContent = currentIndex + 1 < quizList.length ? "다음 문제 →" : "결과 보기 →";
       nextBtn.classList.remove("hidden");
@@ -870,15 +473,12 @@
 
     function nextQuestion() {
       currentIndex++;
-      if (currentIndex < quizList.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
+      if (currentIndex < quizList.length) renderQuestion();
+      else showResult();
     }
 
     function showResult() {
-      document.getElementById("quiz-screen").classList.add("hidden");
+      hideAll();
       document.getElementById("result-screen").classList.remove("hidden");
       const pct = Math.round((score / quizList.length) * 100);
       document.getElementById("final-score").textContent = `${pct}점`;
@@ -889,14 +489,109 @@
       document.getElementById("result-msg").textContent = msg;
     }
 
-    function retryQuiz() {
-      startQuiz(currentCategory);
+    function retryQuiz() { startQuiz(currentCategory); }
+
+    // 3번: 보고 설명하기
+    function startStudyMode(ch) {
+      currentStudyCh = ch;
+      studyIndex = 0;
+      renderChapterTabs("study-ch-tabs", ch, (nextCh) => startStudyMode(nextCh));
+      hideAll();
+      document.getElementById("study-screen").classList.remove("hidden");
+      renderStudyCard();
+    }
+
+    function renderStudyCard() {
+      const list = studyData[currentStudyCh].verses;
+      const item = list[studyIndex];
+      document.getElementById("study-label").textContent = `${studyData[currentStudyCh].label} 보고 설명하기`;
+      document.getElementById("study-progress").textContent = `${studyIndex + 1} / ${list.length}`;
+      document.getElementById("study-section").textContent = item.section;
+      document.getElementById("study-ref").textContent = item.ref;
+      document.getElementById("study-front").textContent = item.text;
+      document.getElementById("study-keywords").textContent = item.keywords;
+      document.getElementById("study-desc").textContent = item.desc;
+      document.getElementById("study-reality").textContent = item.reality;
+      document.getElementById("study-back").classList.add("hidden");
+      document.getElementById("toggle-back-btn").textContent = "설명·키워드·실체 보기";
+    }
+
+    function toggleStudyBack() {
+      const back = document.getElementById("study-back");
+      const btn = document.getElementById("toggle-back-btn");
+      if (back.classList.contains("hidden")) {
+        back.classList.remove("hidden");
+        btn.textContent = "설명 숨기기 (안 보고 말해보기)";
+      } else {
+        back.classList.add("hidden");
+        btn.textContent = "설명·키워드·실체 보기";
+      }
+    }
+
+    function moveStudy(step) {
+      const list = studyData[currentStudyCh].verses;
+      const next = studyIndex + step;
+      if (next >= 0 && next < list.length) { studyIndex = next; renderStudyCard(); }
+    }
+
+    // 5번: 타이핑 자동 채점
+    function startTypingMode(ch) {
+      currentTypingCh = ch;
+      typingIndex = 0;
+      renderChapterTabs("typing-ch-tabs", ch, (nextCh) => startTypingMode(nextCh));
+      hideAll();
+      document.getElementById("typing-screen").classList.remove("hidden");
+      renderTypingCard();
+    }
+
+    function renderTypingCard() {
+      const list = studyData[currentTypingCh].verses;
+      const item = list[typingIndex];
+      document.getElementById("typing-label").textContent = `${studyData[currentTypingCh].label} 타이핑 검증`;
+      document.getElementById("typing-progress").textContent = `${typingIndex + 1} / ${list.length}`;
+      document.getElementById("typing-ref").textContent = item.ref;
+      document.getElementById("typing-hint").textContent = `힌트 키워드: ${item.keywords}`;
+      document.getElementById("typing-input").value = "";
+      document.getElementById("grade-box").classList.add("hidden");
+    }
+
+    function cleanWord(w) {
+      return w.replace(/[.,·?!'"()\[\]]/g, "").trim();
+    }
+
+    function gradeTyping() {
+      const list = studyData[currentTypingCh].verses;
+      const targetText = list[typingIndex].text;
+      const userText = document.getElementById("typing-input").value.trim();
+
+      const targetWords = targetText.split(/\s+/).filter(Boolean);
+      const userSet = new Set(userText.split(/\s+/).map(cleanWord).filter(Boolean));
+
+      let matchCount = 0;
+      const html = targetWords.map(w => {
+        const cw = cleanWord(w);
+        if (userSet.has(cw)) {
+          matchCount++;
+          return `<span class="w-ok">${w}</span>`;
+        } else {
+          return `<span class="w-miss">${w}</span>`;
+        }
+      }).join(" ");
+
+      const pct = Math.round((matchCount / targetWords.length) * 100);
+      document.getElementById("grade-score").textContent = `일치율 ${pct}% (${matchCount} / ${targetWords.length}어절)`;
+      document.getElementById("grade-diff").innerHTML = html;
+      document.getElementById("grade-box").classList.remove("hidden");
+    }
+
+    function moveTyping(step) {
+      const list = studyData[currentTypingCh].verses;
+      const next = typingIndex + step;
+      if (next >= 0 && next < list.length) { typingIndex = next; renderTypingCard(); }
     }
 
     function goHome() {
-      document.getElementById("quiz-screen").classList.add("hidden");
-      document.getElementById("study-screen").classList.add("hidden");
-      document.getElementById("result-screen").classList.add("hidden");
+      hideAll();
       document.getElementById("menu-screen").classList.remove("hidden");
     }
   </script>
