@@ -234,17 +234,17 @@
         <button class="menu-btn" onclick="startStudyMode(1)">
           <span class="icon">🗣️</span>
           <span class="title">3. 보고 설명하기</span>
-          <span class="sub">계 1~2장 카드</span>
+          <span class="sub" id="study-sub">계 1~3장 카드</span>
         </button>
         <button class="menu-btn" onclick="startBlankMenu(1)">
           <span class="icon">✍️</span>
           <span class="title">4. 괄호 넣기</span>
-          <span class="sub">계 1~2장 퀴즈</span>
+          <span class="sub" id="blank-sub">계 1~3장 퀴즈</span>
         </button>
         <button class="menu-btn full" onclick="startTypingMode(1)">
           <span class="icon">⌨️</span>
           <span class="title">5. 타이핑 자동 채점 (3단계 실전)</span>
-          <span class="sub">안 보고 직접 입력 → 일치율·오탈자 자동 표시 (계 1~2장)</span>
+          <span class="sub" id="typing-sub">안 보고 직접 입력 → 일치율·오탈자 자동 표시 (계 1~3장)</span>
         </button>
       </div>
     </div>
@@ -343,6 +343,12 @@
     let typingIndex = 0;
 
     const chapterKeys = Object.keys(studyData).map(Number);
+
+    // data.js에 등록된 최대 장 번호에 맞춰 첫 화면 안내 문구 자동 업데이트
+    const maxCh = Math.max(...chapterKeys);
+    document.getElementById("study-sub").textContent = `계 1~${maxCh}장 카드`;
+    document.getElementById("blank-sub").textContent = `계 1~${maxCh}장 퀴즈`;
+    document.getElementById("typing-sub").textContent = `안 보고 직접 입력 → 일치율·오탈자 자동 표시 (계 1~${maxCh}장)`;
 
     function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
